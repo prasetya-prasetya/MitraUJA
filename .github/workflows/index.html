@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mitra UJA - PT Umas Jaya Agrotama</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0;font-family:system-ui,Arial,sans-serif}
+body{background:#EAF3EB;color:#12271A}
+a{color:inherit;text-decoration:none}
+.top{position:sticky;top:0;z-index:10;background:#0B4D2E;color:#fff;padding:14px 16px;display:flex;justify-content:space-between;align-items:center}
+.top b{font-size:18px}.top small{display:block;font-size:11px;opacity:.85}
+.screen{display:none;max-width:480px;margin:0 auto;padding:16px 16px 100px}
+.screen.active{display:block}
+.card{background:#fff;border-radius:16px;padding:16px;margin-bottom:14px;box-shadow:0 2px 10px rgba(0,0,0,.06)}
+.hero{background:#0B4D2E;color:#fff;border-radius:18px;padding:20px}
+.hero h1{font-size:26px;line-height:1.15}.hero p{margin-top:8px;opacity:.9}
+.hero .tag{color:#FFC93C;font-weight:800;margin-top:10px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.menu{background:#fff;border-radius:14px;padding:16px;text-align:center;box-shadow:0 2px 8px rgba(0,0,0,.05);cursor:pointer}
+.menu span{font-size:28px;display:block}.menu b{font-size:14px}
+label{display:block;font-size:13px;font-weight:700;margin:12px 0 5px}
+input,select,textarea{width:100%;padding:12px;border:1px solid #CBD8CE;border-radius:10px;background:#F8FBF8;font-size:15px}
+.btn{display:block;width:100%;text-align:center;background:#0B4D2E;color:#fff;border:0;border-radius:12px;padding:14px;font-size:16px;font-weight:800;margin-top:14px;cursor:pointer}
+.btn-yellow{background:#FFC93C;color:#12271A}
+.btn-wa{background:#25D366;color:#fff}
+.btn-outline{background:#fff;color:#0B4D2E;border:2px solid #0B4D2E}
+.badge{display:inline-block;background:#DFF5E2;color:#0B4D2E;padding:5px 10px;border-radius:20px;font-size:12px;font-weight:800}
+.queue{display:flex;gap:12px}.queue div{flex:1;background:#FFF7D6;border-radius:12px;padding:14px;text-align:center}
+.queue b{font-size:26px;display:block}
+.nav{position:fixed;left:0;right:0;bottom:0;background:#fff;border-top:1px solid #ddd;display:flex;max-width:480px;margin:0 auto}
+.nav button{flex:1;border:0;background:#fff;padding:12px 4px;font-size:12px;cursor:pointer;color:#666}
+.nav button.active{color:#0B4D2E;font-weight:800}
+.splash{min-height:100vh;background:#0B4D2E;color:#fff;text-align:center;padding:70px 24px}
+.splash .logo{width:96px;height:96px;background:#fff;color:#0B4D2E;border-radius:24px;margin:0 auto 20px;display:flex;align-items:center;justify-content:center;font-size:48px}
+.splash h1{font-size:36px}.splash p{opacity:.9;margin-top:10px}
+.small{font-size:12px;color:#666;margin-top:8px}
+</style>
+</head>
+<body>
+<div id="splash" class="splash">
+  <div class="logo">🌱</div>
+  <h1>Mitra UJA</h1>
+  <p>PT Umas Jaya Agrotama<br>Member of GGF</p>
+  <p style="color:#FFC93C;font-weight:800;margin-top:18px">Tanam Pasti, Panen Dibeli</p>
+  <button class="btn btn-yellow" onclick="mulai()">Mulai &rarr;</button>
+  <p class="small" style="color:#fff;opacity:.7">Terbanggi Besar, Lampung Tengah<br>WhatsApp: 6281366443691</p>
+</div>
+<div id="app" style="display:none">
+<div class="top"><div><b>Mitra UJA</b><small>PT Umas Jaya Agrotama</small></div><div style="font-size:22px">🔔</div></div>
+<div id="beranda" class="screen active">
+  <div class="card hero"><small>Selamat Datang,</small><h1>Pak Budi</h1><p>Desa Terbanggi Besar</p><span class="badge">✓ Mitra Aktif</span><div class="tag">Tanam Pasti, Panen Dibeli</div></div>
+  <div class="grid">
+    <div class="menu" onclick="show('lahan')"><span>🌾</span><b>Lahan Saya</b><br><small>2 Lahan</small></div>
+    <div class="menu" onclick="show('jadwal')"><span>📅</span><b>Jadwal Panen</b><br><small>Antrean 12</small></div>
+    <div class="menu" onclick="show('kontrak')"><span>📄</span><b>Kontrak Saya</b><br><small>Disetujui</small></div>
+    <div class="menu" onclick="show('pendampingan')"><span>👨‍🌾</span><b>Pendampingan</b><br><small>Kalender Rawat</small></div>
+  </div>
+  <div class="card"><b>Info Terbaru</b><p style="margin-top:8px">Kuota panen minggu ini dibuka. Ajukan jadwal sebelum kuota penuh.</p><button class="btn" onclick="show('jadwal')">Ajukan Jadwal Panen</button></div>
+  <div class="card"><b>Butuh Bantuan Cepat?</b><p style="margin-top:8px">Petani yang jarang buka aplikasi bisa langsung chat admin lewat WhatsApp.</p><a class="btn btn-wa" href="https://wa.me/6281366443691?text=Halo%20Admin%20PT%20Umas%20Jaya%20Agrotama%2C%20saya%20Pak%20Budi%20dari%20Terbanggi%20Besar%2C%20mau%20tanya%20soal%20jadwal%20panen%20saya%20di%20aplikasi%20Mitra%20UJA." target="_blank">Chat WA Admin</a></div>
+</div>
+<div id="lahan" class="screen">
+  <h2>Daftar Lahan</h2><p class="small">Lengkapi data lahan singkong Kakak.</p>
+  <div class="card">
+    <label>Nama Petani</label><input id="nama" value="Pak Budi">
+    <label>Desa</label><input id="desa" value="Terbanggi Besar">
+    <label>Luas Lahan (ha)</label><input type="number" id="luas" placeholder="Contoh: 2">
+    <label>Varietas Singkong</label><select id="varietas"><option>UJ 5</option><option>Kasetsart</option><option>Adira 4</option><option>Lainnya</option></select>
+    <label>Tanggal Tanam</label><input type="date" id="tgl">
+    <label>Foto Lahan</label><input type="file" accept="image/*">
+    <label>Titik GPS</label><input id="gps" placeholder="Tekan tombol di bawah">
+    <button class="btn btn-outline" onclick="gps()">📍 Ambil Titik GPS</button>
+    <button class="btn" onclick="simpanLahan()">Simpan Lahan</button>
+    <p id="hasilLahan" class="small"></p>
+  </div>
+  <div class="card"><b>Lahan Tersimpan</b><p style="margin-top:8px">🌾 Lahan 1 - 1 ha - UJ 5 - Terbanggi Besar<br>🌾 Lahan 2 - 1 ha - Kasetsart - Terbanggi Besar</p></div>
+</div>
+<div id="jadwal" class="screen">
+  <h2>Jadwal Panen</h2><p class="small">Komoditas: Singkong Ubi Kayu</p>
+  <div class="card"><b>Kuota Disetujui</b><p style="margin-top:8px">Tanggal: 28 Desember 2026</p><div class="queue" style="margin-top:12px"><div><small>Nomor Antrean</small><b>12</b></div><div><small>Estimasi</small><b>10.00 WIB</b></div></div><p class="small">Datang sesuai antrean supaya tidak menunggu lama di pabrik.</p></div>
+  <div class="card"><label>Ajukan Tanggal Panen Baru</label><input type="date"><label>Perkiraan Tonase (ton)</label><input type="number" placeholder="Contoh: 15"><button class="btn" onclick="alert('Pengajuan jadwal terkirim. Admin akan konfirmasi kuota dan antrean.')">Ajukan Jadwal Panen</button></div>
+</div>
+<div id="kontrak" class="screen">
+  <h2>Kontrak &amp; Pengaduan</h2>
+  <div class="card"><b>Kontrak Kemitraan</b><p style="margin-top:8px">PT Umas Jaya Agrotama<br>Budidaya dan Pasokan Singkong<br>Status: <span class="badge">Disetujui</span></p><button class="btn btn-outline" onclick="alert('Contoh prototipe: di aplikasi asli, file PDF kontrak akan terunduh di sini.')">⬇ Unduh PDF Kontrak</button></div>
+  <div class="card"><b>Lapor Masalah</b><label>Jenis Masalah</label><select><option>Tanaman sakit / hama</option><option>Jadwal panen</option><option>Kontrak</option><option>Lainnya</option></select><label>Cerita Singkat</label><textarea rows="3" placeholder="Tulis masalahnya..."></textarea><button class="btn" onclick="alert('Pengaduan tercatat. Admin akan menghubungi Kakak.')">Kirim Pengaduan</button></div>
+  <div class="card"><b>Chat WA Admin</b><p style="margin-top:8px">Untuk tanya jadwal, status kontrak, lapor masalah, dan daftar mitra baru.</p><a class="btn btn-wa" href="https://wa.me/6281366443691?text=Halo%20Admin%20PT%20Umas%20Jaya%20Agrotama%2C%20saya%20mau%20tanya%20soal%20Mitra%20UJA." target="_blank">Buka WhatsApp Admin</a></div>
+</div>
+<div id="pendampingan" class="screen">
+  <h2>Pendampingan Budidaya</h2>
+  <div class="card"><b>Kalender Perawatan</b><p style="margin-top:8px">🌱 Minggu 1-2: Cek tumbuh<br>🌿 Minggu 4: Pemupukan pertama<br>🌿 Minggu 8: Penyiangan<br>🌾 Minggu 32-40: Siap panen</p></div>
+  <div class="card"><b>Lapor Masalah Pakai Foto</b><p style="margin-top:8px">Foto daun / batang yang bermasalah, kirim ke admin.</p><input type="file" accept="image/*"><button class="btn" onclick="alert('Foto terkirim ke admin untuk diperiksa.')">Kirim Foto ke Admin</button></div>
+</div>
+<div class="nav">
+  <button class="active" onclick="show('beranda',this)">🏠<br>Beranda</button>
+  <button onclick="show('lahan',this)">🌾<br>Lahan</button>
+  <button onclick="show('jadwal',this)">📅<br>Jadwal</button>
+  <button onclick="show('kontrak',this)">📄<br>Kontrak</button>
+  <button onclick="show('pendampingan',this)">👨‍🌾<br>Rawat</button>
+</div>
+</div>
+<script>
+function mulai(){document.getElementById('splash').style.display='none';document.getElementById('app').style.display='block';}
+function show(id,btn){document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));document.getElementById(id).classList.add('active');if(btn){document.querySelectorAll('.nav button').forEach(b=>b.classList.remove('active'));btn.classList.add('active');}window.scrollTo(0,0);}
+function gps(){if(navigator.geolocation){navigator.geolocation.getCurrentPosition(p=>{document.getElementById('gps').value=p.coords.latitude+','+p.coords.longitude;});}else{alert('GPS tidak tersedia di perangkat ini.');}}
+function simpanLahan(){const n=document.getElementById('nama').value;const d=document.getElementById('desa').value;const l=document.getElementById('luas').value||'2';document.getElementById('hasilLahan').innerText='Tersimpan: '+n+' - '+l+' ha - '+d+'. Admin akan verifikasi.';alert('Lahan tersimpan. Admin akan verifikasi.');}
+</script>
+</body>
+</html>
