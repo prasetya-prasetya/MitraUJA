@@ -110,7 +110,7 @@ input,select,textarea{width:100%;padding:12px;border:1px solid #CBD8CE;border-ra
 <!-- KONTRAK -->
 <div id="kontrak" class="screen">
   <h2>Kontrak &amp; Pengaduan</h2>
-  <div class="card"><b>Kontrak Kemitraan</b><p style="margin-top:8px">PT Umas Jaya Agrotama<br>Budidaya dan Pasokan Singkong<br>Status: <span class="badge">Disetujui</span></p><button class="btn btn-outline" onclick="alert('Contoh prototipe: di aplikasi asli, file PDF kontrak akan terunduh di sini.')">⬇ Unduh PDF Kontrak</button></div>
+  <div class="card"><b>Kontrak Kemitraan</b><p style="margin-top:8px">PT Umas Jaya Agrotama<br>Budidaya dan Pasokan Singkong<br>Status: <span class="badge">Disetujui</span></p><button class="btn btn-outline" onclick="unduhKontrak()">⬇ Unduh PDF Kontrak</button></div>
   <div class="card"><b>Lapor Masalah</b><label>Jenis Masalah</label><select><option>Tanaman sakit / hama</option><option>Jadwal panen</option><option>Kontrak</option><option>Lainnya</option></select><label>Cerita Singkat</label><textarea rows="3" placeholder="Tulis masalahnya..."></textarea><button class="btn" onclick="alert('Pengaduan tercatat. Admin akan menghubungi Kakak.')">Kirim Pengaduan</button></div>
   <div class="card"><b>Chat WA Admin</b><p style="margin-top:8px">Untuk tanya jadwal, status kontrak, lapor masalah, dan daftar mitra baru.</p><a class="btn btn-wa" href="https://wa.me/6281366443691?text=Halo%20Admin%20PT%20Umas%20Jaya%20Agrotama%2C%20saya%20mau%20tanya%20soal%20Mitra%20UJA." target="_blank">Buka WhatsApp Admin</a></div>
 </div>
@@ -183,6 +183,55 @@ function show(id,btn){document.querySelectorAll('.screen').forEach(s=>s.classLis
 function gps(){if(navigator.geolocation){navigator.geolocation.getCurrentPosition(p=>{document.getElementById('gps').value=p.coords.latitude+','+p.coords.longitude;});}else{alert('GPS tidak tersedia di perangkat ini.');}}
 function simpanLahan(){const n=document.getElementById('nama').value;const d=document.getElementById('desa').value;const l=document.getElementById('luas').value||'2';document.getElementById('hasilLahan').innerText='Tersimpan: '+n+' - '+l+' ha - '+d+'. Admin akan verifikasi.';alert('Lahan tersimpan. Admin akan verifikasi.');}
 document.getElementById('inputKode').addEventListener('keydown', function(e){ if(e.key === 'Enter'){ login(); } });
+function unduhKontrak(){
+  const m = mitraAktif || { kodeMitra:"-", nama:"-", desa:"-", kodeLahan:"-", varietas:"-", tanggalTanam:"-", luasLahan:"-", tahunMitra:"-" };
+  const tanggal = new Date().toLocaleDateString('id-ID', { day:'numeric', month:'long', year:'numeric' });
+  const isi = `
+  <html><head><meta charset="UTF-8"><title>Kontrak Kemitraan ${m.kodeMitra}</title>
+  <style>body{font-family:Arial,sans-serif;padding:40px;color:#111;line-height:1.6}h1,h2{text-align:center}h1{font-size:20px}h2{font-size:16px;margin-top:28px}.ttd{display:flex;justify-content:space-between;margin-top:60px;text-align:center}.ttd div{width:45%}table{width:100%;border-collapse:collapse;margin:16px 0}td{border:1px solid #999;padding:8px}</style>
+  </head><body>
+  <h1>PERJANJIAN KEMITRAAN<br>BUDIDAYA DAN PASOKAN SINGKONG</h1>
+  <p style="text-align:center">PT Umas Jaya Agrotama - Member of GGF<br>Terbanggi Besar, Lampung Tengah</p>
+  <p>Pada hari ini, ${tanggal}, telah disepakati perjanjian kemitraan antara:</p>
+  <p><b>PIHAK PERTAMA</b><br>PT Umas Jaya Agrotama<br>Terbanggi Besar, Lampung Tengah<br>Selanjutnya disebut <b>UJA</b></p>
+  <p><b>PIHAK KEDUA</b><br>Nama: ${m.nama}<br>Kode Mitra: ${m.kodeMitra}<br>Desa: ${m.desa}<br>Selanjutnya disebut <b>Mitra</b></p>
+  <h2>PASAL 1 - OBJEK KEMITRAAN</h2>
+  <p>Mitra membudidayakan singkong pada lahan berikut, dengan pendampingan dari UJA:</p>
+  <table>
+  <tr><td>Kode Lahan</td><td>${m.kodeLahan}</td></tr>
+  <tr><td>Varietas</td><td>${m.varietas}</td></tr>
+  <tr><td>Luas Lahan</td><td>${m.luasLahan} ha</td></tr>
+  <tr><td>Tanggal Tanam</td><td>${m.tanggalTanam}</td></tr>
+  <tr><td>Tahun Mitra</td><td>${m.tahunMitra}</td></tr>
+  </table>
+  <h2>PASAL 2 - KEWAJIBAN UJA</h2>
+  <p>1. Memberikan pendampingan budidaya selama masa tanam.<br>2. Memberikan jadwal panen dan kuota sesuai antrean yang disetujui.<br>3. Membeli hasil panen Mitra sesuai jadwal dan ketentuan yang disepakati.<br><b>Prinsip: Tanam Pasti, Panen Dibeli.</b></p>
+  <h2>PASAL 3 - KEWAJIBAN MITRA</h2>
+  <p>1. Menanam dan merawat tanaman sesuai panduan budidaya UJA.<br>2. Melaporkan kondisi lahan dan masalah tanaman melalui aplikasi atau WhatsApp Admin.<br>3. Mengirim hasil panen sesuai jadwal dan kuota yang telah disetujui.</p>
+  <h2>PASAL 4 - JADWAL DAN KOMUNIKASI</h2>
+  <p>Jadwal panen diatur melalui aplikasi Mitra UJA. Untuk kendala lapangan, Mitra dapat menghubungi Admin UJA melalui WhatsApp 6281366443691.</p>
+  <h2>PASAL 5 - PENUTUP</h2>
+  <p>Perjanjian ini dibuat sebagai dasar kemitraan. Hal-hal yang belum diatur akan disepakati bersama secara tertulis. Dokumen ini dicetak dari aplikasi Mitra UJA dan sah sebagai salinan perjanjian kemitraan.</p>
+  <div class="ttd">
+    <div>PIHAK PERTAMA<br>PT Umas Jaya Agrotama<br><br><br><br>( ___________________ )</div>
+    <div>PIHAK KEDUA<br>Mitra<br><br><br><br>( ${m.nama} )</div>
+  </div>
+  <p style="text-align:center;margin-top:40px;font-size:12px;color:#666">Dokumen dicetak dari aplikasi Mitra UJA - ${tanggal} - Kode Mitra ${m.kodeMitra}</p>
+  </body></html>`;
+  const w = window.open('', '_blank');
+  w.document.write(isi);
+  w.document.close();
+  w.focus();
+  setTimeout(() => { w.print(); }, 500);
+}
+`;
+
+**Cara unduhnya di HP:**
+Sesudah klik tombol, muncul halaman kontrak, lalu muncul menu Print. Di situ pilih **Save as PDF**, lalu **Download / Simpan**. PDF-nya langsung tersimpan di HP petani.
+
+Catatan Kak, ini masih **draf kontrak** untuk prototipe. Isi harga, denda, dan pasal biaya pinjaman belum saya masukkan, karena itu harus dicek tim legal / tim UJA dulu sebelum dipakai resmi. Kalau Kakak kirim draf kontrak asli UJA yang sekarang dipakai, saya masukkan kata-katanya persis, jadi tidak salah.
+
+Sudah diganti tombolnya Kak? Coba login **PRA001**, buka Kontrak, klik Unduh, foto hasil PDF-nya.
 </script>
 </body>
 </html>
