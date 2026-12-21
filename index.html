@@ -32,35 +32,32 @@ input,select,textarea{width:100%;padding:12px;border:1px solid #CBD8CE;border-ra
 .nav button{flex:1;border:0;background:#fff;padding:12px 4px;font-size:12px;cursor:pointer;color:#666}
 .nav button.active{color:#0B4D2E;font-weight:800}
 .splash{min-height:100vh;background:#0B4D2E;color:#fff;text-align:center;padding:70px 24px}
-.splash .logo{width:96px;height:96px;background:#fff;color:#0B4D2E;border-radius:24px;margin:0 auto 20px;display:flex;align-items:center;justify-content:center;font-size:48px}
 .splash h1{font-size:36px}.splash p{opacity:.9;margin-top:10px}
 .small{font-size:12px;color:#666;margin-top:8px}
 .row{display:flex;justify-content:space-between;padding:8px 0;border-bottom:1px solid #eee;font-size:14px}
 .row b{text-align:right}
+.logo-img{width:110px;height:110px;object-fit:contain;background:#fff;border-radius:24px;padding:10px;margin:0 auto 20px;display:block}
+.logo-fallback{width:96px;height:96px;background:#fff;color:#0B4D2E;border-radius:24px;margin:0 auto 20px;display:flex;align-items:center;justify-content:center;font-size:48px}
 </style>
 </head>
 <body>
-
-<!-- LOGIN -->
 <div id="splash" class="splash">
-  <div class="logo">🌱</div>
+  <img src="logo-uja.png" class="logo-img" alt="Logo UJA" onerror="this.style.display='none';document.getElementById('logoFallback').style.display='flex';">
+  <div id="logoFallback" class="logo-fallback" style="display:none">🌱</div>
   <h1>Mitra UJA</h1>
   <p>PT Umas Jaya Agrotama<br>Member of GGF</p>
   <p style="color:#FFC93C;font-weight:800;margin-top:18px">Tanam Pasti, Panen Dibeli</p>
   <div style="max-width:360px;margin:24px auto 0;background:#fff;border-radius:16px;padding:16px;text-align:left;color:#12271A">
     <label style="color:#12271A">Kode Mitra</label>
     <input id="inputKode" placeholder="Contoh: PRA001" style="text-transform:uppercase">
-    <button class="btn" onclick="login()">Masuk →</button>
+    <button class="btn" onclick="login()">Masuk &rarr;</button>
     <p id="loginError" class="small" style="color:#C0392B;display:none">Kode Mitra tidak ditemukan. Hubungi Admin.</p>
     <p class="small">Contoh demo: ketik <b>PRA001</b><br>Belum punya kode? <a href="https://wa.me/6281366443691?text=Halo%20Admin%20PT%20Umas%20Jaya%20Agrotama%2C%20saya%20mau%20daftar%20jadi%20Mitra%20UJA." target="_blank" style="color:#0B4D2E;font-weight:800">Daftar lewat WA Admin</a></p>
   </div>
   <p class="small" style="color:#fff;opacity:.7">Terbanggi Besar, Lampung Tengah<br>WhatsApp: 6281366443691</p>
 </div>
-
 <div id="app" style="display:none">
 <div class="top"><div><b>Mitra UJA</b><small>PT Umas Jaya Agrotama</small></div><div style="font-size:22px">🔔</div></div>
-
-<!-- BERANDA -->
 <div id="beranda" class="screen active">
   <div class="card hero"><small>Selamat Datang,</small><h1 id="namaPetani">-</h1><p id="desaPetani">-</p><span class="badge">✓ Mitra Aktif</span><div class="tag">Tanam Pasti, Panen Dibeli</div></div>
   <div class="card"><b>Data Mitra Saya</b>
@@ -72,7 +69,7 @@ input,select,textarea{width:100%;padding:12px;border:1px solid #CBD8CE;border-ra
     <div class="row"><span>Tahun Mitra</span><b id="tahunOut">-</b></div>
   </div>
   <div class="grid">
-    <div class="menu" onclick="show('lahan')"><span>🌾</span><b>Lahan Saya</b><br><small id="lahanCount">1 Lahan</small></div>
+    <div class="menu" onclick="show('lahan')"><span>🌾</span><b>Lahan Saya</b><br><small>1 Lahan</small></div>
     <div class="menu" onclick="show('jadwal')"><span>📅</span><b>Jadwal Panen</b><br><small>Antrean 12</small></div>
     <div class="menu" onclick="show('kontrak')"><span>📄</span><b>Kontrak Saya</b><br><small>Disetujui</small></div>
     <div class="menu" onclick="show('pendampingan')"><span>👨‍🌾</span><b>Pendampingan</b><br><small>Kalender Rawat</small></div>
@@ -81,11 +78,9 @@ input,select,textarea{width:100%;padding:12px;border:1px solid #CBD8CE;border-ra
   <div class="card"><b>Butuh Bantuan Cepat?</b><p style="margin-top:8px">Petani yang jarang buka aplikasi bisa langsung chat admin lewat WhatsApp.</p><a class="btn btn-wa" id="waBeranda" href="https://wa.me/6281366443691" target="_blank">Chat WA Admin</a></div>
   <button class="btn btn-outline" onclick="logout()">Keluar</button>
 </div>
-
-<!-- LAHAN -->
 <div id="lahan" class="screen">
   <h2>Daftar Lahan</h2>
-  <div class="card" id="lahanCard"><b>Lahan Saya</b><p style="margin-top:8px" id="lahanDetail">-</p></div>
+  <div class="card"><b>Lahan Saya</b><p style="margin-top:8px" id="lahanDetail">-</p></div>
   <div class="card">
     <label>Nama Petani</label><input id="nama">
     <label>Desa</label><input id="desa">
@@ -99,29 +94,22 @@ input,select,textarea{width:100%;padding:12px;border:1px solid #CBD8CE;border-ra
     <p id="hasilLahan" class="small"></p>
   </div>
 </div>
-
-<!-- JADWAL -->
 <div id="jadwal" class="screen">
   <h2>Jadwal Panen</h2><p class="small">Komoditas: Singkong Ubi Kayu</p>
   <div class="card"><b>Kuota Disetujui</b><p style="margin-top:8px">Tanggal: 28 Desember 2026</p><div class="queue" style="margin-top:12px"><div><small>Nomor Antrean</small><b>12</b></div><div><small>Estimasi</small><b>10.00 WIB</b></div></div><p class="small">Datang sesuai antrean supaya tidak menunggu lama di pabrik.</p></div>
   <div class="card"><label>Ajukan Tanggal Panen Baru</label><input type="date"><label>Perkiraan Tonase (ton)</label><input type="number" placeholder="Contoh: 15"><button class="btn" onclick="alert('Pengajuan jadwal terkirim. Admin akan konfirmasi kuota dan antrean.')">Ajukan Jadwal Panen</button></div>
 </div>
-
-<!-- KONTRAK -->
 <div id="kontrak" class="screen">
   <h2>Kontrak &amp; Pengaduan</h2>
   <div class="card"><b>Kontrak Kemitraan</b><p style="margin-top:8px">PT Umas Jaya Agrotama<br>Budidaya dan Pasokan Singkong<br>Status: <span class="badge">Disetujui</span></p><button class="btn btn-outline" onclick="unduhKontrak()">⬇ Unduh PDF Kontrak</button></div>
   <div class="card"><b>Lapor Masalah</b><label>Jenis Masalah</label><select><option>Tanaman sakit / hama</option><option>Jadwal panen</option><option>Kontrak</option><option>Lainnya</option></select><label>Cerita Singkat</label><textarea rows="3" placeholder="Tulis masalahnya..."></textarea><button class="btn" onclick="alert('Pengaduan tercatat. Admin akan menghubungi Kakak.')">Kirim Pengaduan</button></div>
   <div class="card"><b>Chat WA Admin</b><p style="margin-top:8px">Untuk tanya jadwal, status kontrak, lapor masalah, dan daftar mitra baru.</p><a class="btn btn-wa" href="https://wa.me/6281366443691?text=Halo%20Admin%20PT%20Umas%20Jaya%20Agrotama%2C%20saya%20mau%20tanya%20soal%20Mitra%20UJA." target="_blank">Buka WhatsApp Admin</a></div>
 </div>
-
-<!-- PENDAMPINGAN -->
 <div id="pendampingan" class="screen">
   <h2>Pendampingan Budidaya</h2>
   <div class="card"><b>Kalender Perawatan</b><p style="margin-top:8px">🌱 Minggu 1-2: Cek tumbuh<br>🌿 Minggu 4: Pemupukan pertama<br>🌿 Minggu 8: Penyiangan<br>🌾 Minggu 32-40: Siap panen</p></div>
   <div class="card"><b>Lapor Masalah Pakai Foto</b><p style="margin-top:8px">Foto daun / batang yang bermasalah, kirim ke admin.</p><input type="file" accept="image/*"><button class="btn" onclick="alert('Foto terkirim ke admin untuk diperiksa.')">Kirim Foto ke Admin</button></div>
 </div>
-
 <div class="nav">
   <button class="active" onclick="show('beranda',this)">🏠<br>Beranda</button>
   <button onclick="show('lahan',this)">🌾<br>Lahan</button>
@@ -130,30 +118,14 @@ input,select,textarea{width:100%;padding:12px;border:1px solid #CBD8CE;border-ra
   <button onclick="show('pendampingan',this)">👨‍🌾<br>Rawat</button>
 </div>
 </div>
-
 <script>
-// === DATA MITRA - ANONIM, TANPA NIK / HP / BIAYA ===
-// Tambah petani baru: copy blok { ... }, ganti isinya, paste di bawah blok terakhir
 const DATA_MITRA = [
-  {
-    kodeMitra: "PRA001",
-    nama: "PRASETYA",
-    desa: "Tanjung Anom, T. Nunyai",
-    kodeLahan: "AAA0001",
-    varietas: "KASESAT",
-    tahunMitra: 2026,
-    tanggalTanam: "2026-12-01",
-    luasLahan: 1,
-    proyekHa: 1,
-    vendor: "PRA001"
-  }
+  { kodeMitra: "PRA001", nama: "PRASETYA", desa: "Tanjung Anom, T. Nunyai", kodeLahan: "AAA0001", varietas: "KASESAT", tahunMitra: 2026, tanggalTanam: "2026-12-01", luasLahan: 1, proyekHa: 1, vendor: "PRA001" }
 ];
-
 let mitraAktif = null;
-
 function login(){
   const kode = document.getElementById('inputKode').value.trim().toUpperCase();
-  const found = DATA_MITRA.find(m => m.kodeMitra === kode);
+  const found = DATA_MITRA.find(function(m){ return m.kodeMitra === kode; });
   if(!found){
     document.getElementById('loginError').style.display = 'block';
     return;
@@ -179,58 +151,42 @@ function login(){
   document.getElementById('app').style.display = 'block';
 }
 function logout(){ mitraAktif = null; document.getElementById('app').style.display='none'; document.getElementById('splash').style.display='block'; document.getElementById('inputKode').value=''; }
-function show(id,btn){document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));document.getElementById(id).classList.add('active');if(btn){document.querySelectorAll('.nav button').forEach(b=>b.classList.remove('active'));btn.classList.add('active');}window.scrollTo(0,0);}
-function gps(){if(navigator.geolocation){navigator.geolocation.getCurrentPosition(p=>{document.getElementById('gps').value=p.coords.latitude+','+p.coords.longitude;});}else{alert('GPS tidak tersedia di perangkat ini.');}}
+function show(id,btn){document.querySelectorAll('.screen').forEach(function(s){s.classList.remove('active');});document.getElementById(id).classList.add('active');if(btn){document.querySelectorAll('.nav button').forEach(function(b){b.classList.remove('active');});btn.classList.add('active');}window.scrollTo(0,0);}
+function gps(){if(navigator.geolocation){navigator.geolocation.getCurrentPosition(function(p){document.getElementById('gps').value=p.coords.latitude+','+p.coords.longitude;});}else{alert('GPS tidak tersedia di perangkat ini.');}}
 function simpanLahan(){const n=document.getElementById('nama').value;const d=document.getElementById('desa').value;const l=document.getElementById('luas').value||'2';document.getElementById('hasilLahan').innerText='Tersimpan: '+n+' - '+l+' ha - '+d+'. Admin akan verifikasi.';alert('Lahan tersimpan. Admin akan verifikasi.');}
-document.getElementById('inputKode').addEventListener('keydown', function(e){ if(e.key === 'Enter'){ login(); } });
 function unduhKontrak(){
   const m = mitraAktif || { kodeMitra:"-", nama:"-", desa:"-", kodeLahan:"-", varietas:"-", tanggalTanam:"-", luasLahan:"-", tahunMitra:"-" };
   const tanggal = new Date().toLocaleDateString('id-ID', { day:'numeric', month:'long', year:'numeric' });
-  const isi = `
-  <html><head><meta charset="UTF-8"><title>Kontrak Kemitraan ${m.kodeMitra}</title>
-  <style>body{font-family:Arial,sans-serif;padding:40px;color:#111;line-height:1.6}h1,h2{text-align:center}h1{font-size:20px}h2{font-size:16px;margin-top:28px}.ttd{display:flex;justify-content:space-between;margin-top:60px;text-align:center}.ttd div{width:45%}table{width:100%;border-collapse:collapse;margin:16px 0}td{border:1px solid #999;padding:8px}</style>
-  </head><body>
-  <h1>PERJANJIAN KEMITRAAN<br>BUDIDAYA DAN PASOKAN SINGKONG</h1>
-  <p style="text-align:center">PT Umas Jaya Agrotama - Member of GGF<br>Terbanggi Besar, Lampung Tengah</p>
-  <p>Pada hari ini, ${tanggal}, telah disepakati perjanjian kemitraan antara:</p>
-  <p><b>PIHAK PERTAMA</b><br>PT Umas Jaya Agrotama<br>Terbanggi Besar, Lampung Tengah<br>Selanjutnya disebut <b>UJA</b></p>
-  <p><b>PIHAK KEDUA</b><br>Nama: ${m.nama}<br>Kode Mitra: ${m.kodeMitra}<br>Desa: ${m.desa}<br>Selanjutnya disebut <b>Mitra</b></p>
-  <h2>PASAL 1 - OBJEK KEMITRAAN</h2>
-  <p>Mitra membudidayakan singkong pada lahan berikut, dengan pendampingan dari UJA:</p>
-  <table>
-  <tr><td>Kode Lahan</td><td>${m.kodeLahan}</td></tr>
-  <tr><td>Varietas</td><td>${m.varietas}</td></tr>
-  <tr><td>Luas Lahan</td><td>${m.luasLahan} ha</td></tr>
-  <tr><td>Tanggal Tanam</td><td>${m.tanggalTanam}</td></tr>
-  <tr><td>Tahun Mitra</td><td>${m.tahunMitra}</td></tr>
-  </table>
-  <h2>PASAL 2 - KEWAJIBAN UJA</h2>
-  <p>1. Memberikan pendampingan budidaya selama masa tanam.<br>2. Memberikan jadwal panen dan kuota sesuai antrean yang disetujui.<br>3. Membeli hasil panen Mitra sesuai jadwal dan ketentuan yang disepakati.<br><b>Prinsip: Tanam Pasti, Panen Dibeli.</b></p>
-  <h2>PASAL 3 - KEWAJIBAN MITRA</h2>
-  <p>1. Menanam dan merawat tanaman sesuai panduan budidaya UJA.<br>2. Melaporkan kondisi lahan dan masalah tanaman melalui aplikasi atau WhatsApp Admin.<br>3. Mengirim hasil panen sesuai jadwal dan kuota yang telah disetujui.</p>
-  <h2>PASAL 4 - JADWAL DAN KOMUNIKASI</h2>
-  <p>Jadwal panen diatur melalui aplikasi Mitra UJA. Untuk kendala lapangan, Mitra dapat menghubungi Admin UJA melalui WhatsApp 6281366443691.</p>
-  <h2>PASAL 5 - PENUTUP</h2>
-  <p>Perjanjian ini dibuat sebagai dasar kemitraan. Hal-hal yang belum diatur akan disepakati bersama secara tertulis. Dokumen ini dicetak dari aplikasi Mitra UJA dan sah sebagai salinan perjanjian kemitraan.</p>
-  <div class="ttd">
-    <div>PIHAK PERTAMA<br>PT Umas Jaya Agrotama<br><br><br><br>( ___________________ )</div>
-    <div>PIHAK KEDUA<br>Mitra<br><br><br><br>( ${m.nama} )</div>
-  </div>
-  <p style="text-align:center;margin-top:40px;font-size:12px;color:#666">Dokumen dicetak dari aplikasi Mitra UJA - ${tanggal} - Kode Mitra ${m.kodeMitra}</p>
-  </body></html>`;
+  let isi = '';
+  isi += '<html><head><meta charset="UTF-8"><title>Kontrak Kemitraan ' + m.kodeMitra + '</title>';
+  isi += '<style>body{font-family:Arial,sans-serif;padding:40px;color:#111;line-height:1.6}h1,h2{text-align:center}h1{font-size:20px}h2{font-size:16px;margin-top:28px}.ttd{display:flex;justify-content:space-between;margin-top:60px;text-align:center}.ttd div{width:45%}table{width:100%;border-collapse:collapse;margin:16px 0}td{border:1px solid #999;padding:8px}</style>';
+  isi += '</head><body>';
+  isi += '<h1>PERJANJIAN KEMITRAAN<br>BUDIDAYA DAN PASOKAN SINGKONG</h1>';
+  isi += '<p style="text-align:center">PT Umas Jaya Agrotama - Member of GGF<br>Terbanggi Besar, Lampung Tengah</p>';
+  isi += '<p>Pada hari ini, ' + tanggal + ', telah disepakati perjanjian kemitraan antara:</p>';
+  isi += '<p><b>PIHAK PERTAMA</b><br>PT Umas Jaya Agrotama<br>Terbanggi Besar, Lampung Tengah<br>Selanjutnya disebut <b>UJA</b></p>';
+  isi += '<p><b>PIHAK KEDUA</b><br>Nama: ' + m.nama + '<br>Kode Mitra: ' + m.kodeMitra + '<br>Desa: ' + m.desa + '<br>Selanjutnya disebut <b>Mitra</b></p>';
+  isi += '<h2>PASAL 1 - OBJEK KEMITRAAN</h2>';
+  isi += '<p>Mitra membudidayakan singkong pada lahan berikut, dengan pendampingan dari UJA:</p>';
+  isi += '<table><tr><td>Kode Lahan</td><td>' + m.kodeLahan + '</td></tr><tr><td>Varietas</td><td>' + m.varietas + '</td></tr><tr><td>Luas Lahan</td><td>' + m.luasLahan + ' ha</td></tr><tr><td>Tanggal Tanam</td><td>' + m.tanggalTanam + '</td></tr><tr><td>Tahun Mitra</td><td>' + m.tahunMitra + '</td></tr></table>';
+  isi += '<h2>PASAL 2 - KEWAJIBAN UJA</h2>';
+  isi += '<p>1. Memberikan pendampingan budidaya selama masa tanam.<br>2. Memberikan jadwal panen dan kuota sesuai antrean yang disetujui.<br>3. Membeli hasil panen Mitra sesuai jadwal dan ketentuan yang disepakati.<br><b>Prinsip: Tanam Pasti, Panen Dibeli.</b></p>';
+  isi += '<h2>PASAL 3 - KEWAJIBAN MITRA</h2>';
+  isi += '<p>1. Menanam dan merawat tanaman sesuai panduan budidaya UJA.<br>2. Melaporkan kondisi lahan dan masalah tanaman melalui aplikasi atau WhatsApp Admin.<br>3. Mengirim hasil panen sesuai jadwal dan kuota yang telah disetujui.</p>';
+  isi += '<h2>PASAL 4 - JADWAL DAN KOMUNIKASI</h2>';
+  isi += '<p>Jadwal panen diatur melalui aplikasi Mitra UJA. Untuk kendala lapangan, Mitra dapat menghubungi Admin UJA melalui WhatsApp 6281366443691.</p>';
+  isi += '<h2>PASAL 5 - PENUTUP</h2>';
+  isi += '<p>Perjanjian ini dibuat sebagai dasar kemitraan. Hal-hal yang belum diatur akan disepakati bersama secara tertulis. Dokumen ini dicetak dari aplikasi Mitra UJA dan sah sebagai salinan perjanjian kemitraan.</p>';
+  isi += '<div class="ttd"><div>PIHAK PERTAMA<br>PT Umas Jaya Agrotama<br><br><br><br>( ___________________ )</div><div>PIHAK KEDUA<br>Mitra<br><br><br><br>( ' + m.nama + ' )</div></div>';
+  isi += '<p style="text-align:center;margin-top:40px;font-size:12px;color:#666">Dokumen dicetak dari aplikasi Mitra UJA - ' + tanggal + ' - Kode Mitra ' + m.kodeMitra + '</p>';
+  isi += '</body></html>';
   const w = window.open('', '_blank');
   w.document.write(isi);
   w.document.close();
   w.focus();
-  setTimeout(() => { w.print(); }, 500);
+  setTimeout(function(){ w.print(); }, 500);
 }
-
-**Cara unduhnya di HP:**
-Sesudah klik tombol, muncul halaman kontrak, lalu muncul menu Print. Di situ pilih **Save as PDF**, lalu **Download / Simpan**. PDF-nya langsung tersimpan di HP petani.
-
-Catatan Kak, ini masih **draf kontrak** untuk prototipe. Isi harga, denda, dan pasal biaya pinjaman belum saya masukkan, karena itu harus dicek tim legal / tim UJA dulu sebelum dipakai resmi. Kalau Kakak kirim draf kontrak asli UJA yang sekarang dipakai, saya masukkan kata-katanya persis, jadi tidak salah.
-
-Sudah diganti tombolnya Kak? Coba login **PRA001**, buka Kontrak, klik Unduh, foto hasil PDF-nya.
+document.getElementById('inputKode').addEventListener('keydown', function(e){ if(e.key === 'Enter'){ login(); } });
 </script>
 </body>
 </html>
