@@ -22,9 +22,9 @@ a{color:inherit;text-decoration:none}
 label{display:block;font-size:13px;font-weight:700;margin:12px 0 5px}
 input,select,textarea{width:100%;padding:12px;border:1px solid #CBD8CE;border-radius:10px;background:#F8FBF8;font-size:15px}
 .btn{display:block;width:100%;text-align:center;background:#0B4D2E;color:#fff;border:0;border-radius:12px;padding:14px;font-size:16px;font-weight:800;margin-top:14px;cursor:pointer}
-.btn-yellow{background:#FFC93C;color:#12271A}
 .btn-wa{background:#25D366;color:#fff}
 .btn-outline{background:#fff;color:#0B4D2E;border:2px solid #0B4D2E}
+.btn-red{background:#C0392B;color:#fff}
 .badge{display:inline-block;background:#DFF5E2;color:#0B4D2E;padding:5px 10px;border-radius:20px;font-size:12px;font-weight:800}
 .queue{display:flex;gap:12px}.queue div{flex:1;background:#FFF7D6;border-radius:12px;padding:14px;text-align:center}
 .queue b{font-size:26px;display:block}
@@ -38,6 +38,9 @@ input,select,textarea{width:100%;padding:12px;border:1px solid #CBD8CE;border-ra
 .row b{text-align:right}
 .logo-img{width:110px;height:110px;object-fit:contain;background:#fff;border-radius:24px;padding:10px;margin:0 auto 20px;display:block}
 .logo-fallback{width:96px;height:96px;background:#fff;color:#0B4D2E;border-radius:24px;margin:0 auto 20px;display:flex;align-items:center;justify-content:center;font-size:48px}
+.info{background:#FFF7D6;border-radius:12px;padding:12px;font-size:13px;line-height:1.5;margin-bottom:12px}
+.mitra-item{background:#F8FBF8;border-radius:12px;padding:12px;margin-bottom:10px}
+.mitra-item b{font-size:15px}
 </style>
 </head>
 <body>
@@ -53,9 +56,56 @@ input,select,textarea{width:100%;padding:12px;border:1px solid #CBD8CE;border-ra
     <button class="btn" onclick="login()">Masuk &rarr;</button>
     <p id="loginError" class="small" style="color:#C0392B;display:none">Kode Mitra tidak ditemukan. Hubungi Admin.</p>
     <p class="small">Contoh demo: ketik <b>PRA001</b><br>Belum punya kode? <a href="https://wa.me/6281366443691?text=Halo%20Admin%20PT%20Umas%20Jaya%20Agrotama%2C%20saya%20mau%20daftar%20jadi%20Mitra%20UJA." target="_blank" style="color:#0B4D2E;font-weight:800">Daftar lewat WA Admin</a></p>
+    <button class="btn btn-outline" onclick="bukaAdmin()">⚙️ Menu Admin - Tambah Mitra</button>
   </div>
   <p class="small" style="color:#fff;opacity:.7">Terbanggi Besar, Lampung Tengah<br>WhatsApp: 6281366443691</p>
 </div>
+
+<div id="adminPage" style="display:none;max-width:480px;margin:0 auto;padding:16px">
+  <h2>⚙️ Admin - Data Mitra</h2>
+  <p class="small">Hanya admin yang boleh buka halaman ini.</p>
+  <div id="adminLoginBox" class="card">
+    <label>PIN Admin</label>
+    <input type="password" id="pinAdmin" placeholder="PIN Admin" inputmode="numeric">
+    <button class="btn" onclick="loginAdmin()">Buka Admin</button>
+    <p id="pinError" class="small" style="color:#C0392B;display:none">PIN salah.</p>
+    <p class="small">PIN awal: <b>123456</b><br>Segera ganti setelah masuk pertama kali.</p>
+    <button class="btn btn-outline" onclick="tutupAdmin()">← Kembali ke Login</button>
+  </div>
+  <div id="adminFormBox" style="display:none">
+    <div class="card">
+      <b>Tambah Mitra Baru</b>
+      <label>Kode Mitra *</label><input id="a_kodeMitra" placeholder="Contoh: PRA002" style="text-transform:uppercase">
+      <label>Nama Mitra *</label><input id="a_nama" placeholder="Contoh: BUDI">
+      <label>Desa *</label><input id="a_desa" placeholder="Contoh: Tanjung Anom">
+      <label>Kode Lahan *</label><input id="a_kodeLahan" placeholder="Contoh: AAA0002" style="text-transform:uppercase">
+      <label>Varietas</label><select id="a_varietas"><option value="KASESAT">KASESAT</option><option value="UJ 5">UJ 5</option><option value="Kasetsart">Kasetsart</option><option value="Adira 4">Adira 4</option><option value="Lainnya">Lainnya</option></select>
+      <label>Luas Lahan (ha)</label><input type="number" id="a_luas" placeholder="Contoh: 2">
+      <label>Tahun Mitra</label><input type="number" id="a_tahun" value="2026">
+      <label>Tanggal Tanam</label><input type="date" id="a_tgl">
+      <button class="btn" onclick="tambahMitra()">+ Simpan Mitra Baru</button>
+      <p id="adminMsg" class="small"></p>
+    </div>
+    <div class="card">
+      <b>Daftar Mitra (<span id="jumlahMitra">0</span>)</b>
+      <p class="small">Data di bawah ini tersimpan di HP admin. Untuk membuat permanen di semua HP, salin kodenya ke GitHub 1 kali.</p>
+      <div id="daftarMitra"></div>
+      <button class="btn btn-outline" onclick="salinKode()">📋 Salin Kode DATA_MITRA untuk GitHub</button>
+      <p class="small">Sesudah salin, buka GitHub > index.html > ganti blok DATA_AWAL lama dengan yang baru disalin > Commit.</p>
+    </div>
+    <div class="card">
+      <b>🔑 Ganti PIN Admin</b>
+      <p class="small">PIN dipakai untuk buka Menu Admin. Jangan kasih tahu petani. Minimal 4 angka.</p>
+      <label>PIN Lama</label><input type="password" id="pinLama" placeholder="PIN lama" inputmode="numeric">
+      <label>PIN Baru</label><input type="password" id="pinBaru" placeholder="PIN baru, min 4 angka" inputmode="numeric">
+      <label>Ulangi PIN Baru</label><input type="password" id="pinBaru2" placeholder="Ulangi PIN baru" inputmode="numeric">
+      <button class="btn" onclick="gantiPin()">Simpan PIN Baru</button>
+      <p id="pinMsg" class="small"></p>
+    </div>
+    <button class="btn btn-outline" onclick="tutupAdmin()">← Kembali ke Login</button>
+  </div>
+</div>
+
 <div id="app" style="display:none">
 <div class="top"><div><b>Mitra UJA</b><small>PT Umas Jaya Agrotama</small></div><div style="font-size:22px">🔔</div></div>
 <div id="beranda" class="screen active">
@@ -69,7 +119,7 @@ input,select,textarea{width:100%;padding:12px;border:1px solid #CBD8CE;border-ra
     <div class="row"><span>Tahun Mitra</span><b id="tahunOut">-</b></div>
   </div>
   <div class="grid">
-    <div class="menu" onclick="show('lahan')"><span>🌾</span><b>Lahan Saya</b><br><small>1 Lahan</small></div>
+    <div class="menu" onclick="show('lahan')"><span>🌾</span><b>Lahan Saya</b><br><small>Ajukan Lahan</small></div>
     <div class="menu" onclick="show('jadwal')"><span>📅</span><b>Jadwal Panen</b><br><small>Antrean 12</small></div>
     <div class="menu" onclick="show('kontrak')"><span>📄</span><b>Kontrak Saya</b><br><small>Disetujui</small></div>
     <div class="menu" onclick="show('pendampingan')"><span>👨‍🌾</span><b>Pendampingan</b><br><small>Kalender Rawat</small></div>
@@ -79,30 +129,31 @@ input,select,textarea{width:100%;padding:12px;border:1px solid #CBD8CE;border-ra
   <button class="btn btn-outline" onclick="logout()">Keluar</button>
 </div>
 <div id="lahan" class="screen">
-  <h2>Daftar Lahan</h2>
-  <div class="card"><b>Lahan Saya</b><p style="margin-top:8px" id="lahanDetail">-</p></div>
+  <h2>Lahan Saya</h2>
+  <div class="card"><b>Lahan Resmi Saya</b><p style="margin-top:8px" id="lahanDetail">-</p><p class="small">Ini data resmi dari Admin. Kalau ada yang salah, hubungi Admin, jangan ubah sendiri.</p></div>
   <div class="card">
+    <div class="info"><b>🌾 Ajukan Lahan Baru / Ubah Data</b><br>Petani hanya mengajukan. Admin yang verifikasi dan baru masuk ke data resmi. Pengajuan ini akan terkirim ke WA Admin.</div>
     <label>Nama Petani</label><input id="nama">
     <label>Desa</label><input id="desa">
     <label>Luas Lahan (ha)</label><input type="number" id="luas" placeholder="Contoh: 2">
-    <label>Varietas Singkong</label><select id="varietas"><option>UJ 5</option><option>KASESAT</option><option>Kasetsart</option><option>Adira 4</option><option>Lainnya</option></select>
+    <label>Varietas Singkong</label><select id="varietas"><option value="UJ 5">UJ 5</option><option value="KASESAT">KASESAT</option><option value="Kasetsart">Kasetsart</option><option value="Adira 4">Adira 4</option><option value="Lainnya">Lainnya</option></select>
     <label>Tanggal Tanam</label><input type="date" id="tgl">
-    <label>Foto Lahan</label><input type="file" accept="image/*">
+    <label>Foto Lahan</label><input type="file" accept="image/*" id="fotoLahan">
     <label>Titik GPS</label><input id="gps" placeholder="Tekan tombol di bawah">
     <button class="btn btn-outline" onclick="gps()">📍 Ambil Titik GPS</button>
-    <button class="btn" onclick="simpanLahan()">Simpan Lahan</button>
+    <button class="btn btn-wa" onclick="simpanLahan()">Kirim ke WA Admin untuk Verifikasi</button>
     <p id="hasilLahan" class="small"></p>
   </div>
 </div>
 <div id="jadwal" class="screen">
   <h2>Jadwal Panen</h2><p class="small">Komoditas: Singkong Ubi Kayu</p>
   <div class="card"><b>Kuota Disetujui</b><p style="margin-top:8px">Tanggal: 28 Desember 2026</p><div class="queue" style="margin-top:12px"><div><small>Nomor Antrean</small><b>12</b></div><div><small>Estimasi</small><b>10.00 WIB</b></div></div><p class="small">Datang sesuai antrean supaya tidak menunggu lama di pabrik.</p></div>
-  <div class="card"><label>Ajukan Tanggal Panen Baru</label><input type="date"><label>Perkiraan Tonase (ton)</label><input type="number" placeholder="Contoh: 15"><button class="btn" onclick="alert('Pengajuan jadwal terkirim. Admin akan konfirmasi kuota dan antrean.')">Ajukan Jadwal Panen</button></div>
+  <div class="card"><label>Ajukan Tanggal Panen Baru</label><input type="date" id="tglPanen"><label>Perkiraan Tonase (ton)</label><input type="number" id="tonase" placeholder="Contoh: 15"><button class="btn" onclick="ajukanJadwal()">Ajukan Jadwal Panen</button></div>
 </div>
 <div id="kontrak" class="screen">
   <h2>Kontrak &amp; Pengaduan</h2>
   <div class="card"><b>Kontrak Kemitraan</b><p style="margin-top:8px">PT Umas Jaya Agrotama<br>Budidaya dan Pasokan Singkong<br>Status: <span class="badge">Disetujui</span></p><button class="btn btn-outline" onclick="unduhKontrak()">⬇ Unduh PDF Kontrak</button></div>
-  <div class="card"><b>Lapor Masalah</b><label>Jenis Masalah</label><select><option>Tanaman sakit / hama</option><option>Jadwal panen</option><option>Kontrak</option><option>Lainnya</option></select><label>Cerita Singkat</label><textarea rows="3" placeholder="Tulis masalahnya..."></textarea><button class="btn" onclick="alert('Pengaduan tercatat. Admin akan menghubungi Kakak.')">Kirim Pengaduan</button></div>
+  <div class="card"><b>Lapor Masalah</b><label>Jenis Masalah</label><select id="jenisMasalah"><option>Tanaman sakit / hama</option><option>Jadwal panen</option><option>Kontrak</option><option>Lainnya</option></select><label>Cerita Singkat</label><textarea rows="3" id="ceritaMasalah" placeholder="Tulis masalahnya..."></textarea><button class="btn" onclick="kirimPengaduan()">Kirim Pengaduan ke WA Admin</button></div>
   <div class="card"><b>Chat WA Admin</b><p style="margin-top:8px">Untuk tanya jadwal, status kontrak, lapor masalah, dan daftar mitra baru.</p><a class="btn btn-wa" href="https://wa.me/6281366443691?text=Halo%20Admin%20PT%20Umas%20Jaya%20Agrotama%2C%20saya%20mau%20tanya%20soal%20Mitra%20UJA." target="_blank">Buka WhatsApp Admin</a></div>
 </div>
 <div id="pendampingan" class="screen">
@@ -119,17 +170,33 @@ input,select,textarea{width:100%;padding:12px;border:1px solid #CBD8CE;border-ra
 </div>
 </div>
 <script>
-const DATA_MITRA = [
+const PIN_AWAL = "123456";
+function getPin(){
+  return localStorage.getItem('pin_admin_uja') || PIN_AWAL;
+}
+function getSemuaMitra(){
+  let tambahan = [];
+  try { tambahan = JSON.parse(localStorage.getItem('mitra_tambahan') || '[]'); } catch(e){ tambahan = []; }
+  let gabung = DATA_AWAL.slice();
+  tambahan.forEach(function(m){
+    const idx = gabung.findIndex(function(x){ return x.kodeMitra === m.kodeMitra; });
+    if(idx >= 0){ gabung[idx] = m; } else { gabung.push(m); }
+  });
+  return gabung;
+}
+function simpanTambahan(list){
+  const awalKode = DATA_AWAL.map(function(m){ return m.kodeMitra; });
+  const hanyaTambahan = list.filter(function(m){ return awalKode.indexOf(m.kodeMitra) === -1; });
+  localStorage.setItem('mitra_tambahan', JSON.stringify(hanyaTambahan));
+}
+const DATA_AWAL = [
   { kodeMitra: "PRA001", nama: "PRASETYA", desa: "Tanjung Anom, T. Nunyai", kodeLahan: "AAA0001", varietas: "KASESAT", tahunMitra: 2026, tanggalTanam: "2026-12-01", luasLahan: 1, proyekHa: 1, vendor: "PRA001" }
 ];
 let mitraAktif = null;
 function login(){
   const kode = document.getElementById('inputKode').value.trim().toUpperCase();
-  const found = DATA_MITRA.find(function(m){ return m.kodeMitra === kode; });
-  if(!found){
-    document.getElementById('loginError').style.display = 'block';
-    return;
-  }
+  const found = getSemuaMitra().find(function(m){ return m.kodeMitra === kode; });
+  if(!found){ document.getElementById('loginError').style.display = 'block'; return; }
   mitraAktif = found;
   document.getElementById('loginError').style.display = 'none';
   document.getElementById('namaPetani').innerText = found.nama;
@@ -144,16 +211,136 @@ function login(){
   document.getElementById('nama').value = found.nama;
   document.getElementById('desa').value = found.desa;
   document.getElementById('luas').value = found.luasLahan;
+  document.getElementById('varietas').value = found.varietas;
   document.getElementById('tgl').value = found.tanggalTanam;
   const pesan = 'Halo Admin PT Umas Jaya Agrotama, saya ' + found.nama + ' (' + found.kodeMitra + ') dari ' + found.desa + ', mau tanya soal jadwal panen saya di aplikasi Mitra UJA.';
   document.getElementById('waBeranda').href = 'https://wa.me/6281366443691?text=' + encodeURIComponent(pesan);
   document.getElementById('splash').style.display = 'none';
+  document.getElementById('adminPage').style.display = 'none';
   document.getElementById('app').style.display = 'block';
 }
 function logout(){ mitraAktif = null; document.getElementById('app').style.display='none'; document.getElementById('splash').style.display='block'; document.getElementById('inputKode').value=''; }
 function show(id,btn){document.querySelectorAll('.screen').forEach(function(s){s.classList.remove('active');});document.getElementById(id).classList.add('active');if(btn){document.querySelectorAll('.nav button').forEach(function(b){b.classList.remove('active');});btn.classList.add('active');}window.scrollTo(0,0);}
+function bukaAdmin(){ document.getElementById('splash').style.display='none'; document.getElementById('adminPage').style.display='block'; document.getElementById('adminLoginBox').style.display='block'; document.getElementById('adminFormBox').style.display='none'; }
+function tutupAdmin(){ document.getElementById('adminPage').style.display='none'; document.getElementById('splash').style.display='block'; }
+function loginAdmin(){
+  if(document.getElementById('pinAdmin').value === getPin()){
+    document.getElementById('pinError').style.display='none';
+    document.getElementById('adminLoginBox').style.display='none';
+    document.getElementById('adminFormBox').style.display='block';
+    tampilDaftarMitra();
+  } else {
+    document.getElementById('pinError').style.display='block';
+  }
+}
+function gantiPin(){
+  const lama = document.getElementById('pinLama').value;
+  const baru = document.getElementById('pinBaru').value;
+  const baru2 = document.getElementById('pinBaru2').value;
+  const msg = document.getElementById('pinMsg');
+  if(lama !== getPin()){
+    msg.style.color = '#C0392B';
+    msg.innerText = 'PIN Lama salah. Coba lagi.';
+    return;
+  }
+  if(!baru || baru.length < 4){
+    msg.style.color = '#C0392B';
+    msg.innerText = 'PIN Baru minimal 4 angka.';
+    return;
+  }
+  if(baru !== baru2){
+    msg.style.color = '#C0392B';
+    msg.innerText = 'PIN Baru dan Ulangi PIN Baru tidak sama.';
+    return;
+  }
+  localStorage.setItem('pin_admin_uja', baru);
+  document.getElementById('pinLama').value='';
+  document.getElementById('pinBaru').value='';
+  document.getElementById('pinBaru2').value='';
+  document.getElementById('pinAdmin').value='';
+  msg.style.color = '#0B4D2E';
+  msg.innerText = 'Berhasil! PIN baru sudah tersimpan. Mulai sekarang pakai PIN baru untuk masuk Admin.';
+}
+function tampilDaftarMitra(){
+  const list = getSemuaMitra();
+  document.getElementById('jumlahMitra').innerText = list.length;
+  let html = '';
+  list.forEach(function(m){
+    html += '<div class="mitra-item"><b>' + m.kodeMitra + ' - ' + m.nama + '</b><br><span class="small">' + m.kodeLahan + ' - ' + m.luasLahan + ' ha - ' + m.varietas + ' - ' + m.desa + '</span><br><button class="btn btn-red" style="padding:8px;font-size:13px;margin-top:8px" onclick="hapusMitra(\'' + m.kodeMitra + '\')">Hapus</button></div>';
+  });
+  document.getElementById('daftarMitra').innerHTML = html;
+}
+function tambahMitra(){
+  const kode = document.getElementById('a_kodeMitra').value.trim().toUpperCase();
+  const nama = document.getElementById('a_nama').value.trim().toUpperCase();
+  const desa = document.getElementById('a_desa').value.trim();
+  const lahan = document.getElementById('a_kodeLahan').value.trim().toUpperCase();
+  const varietas = document.getElementById('a_varietas').value;
+  const luas = Number(document.getElementById('a_luas').value || 0);
+  const tahun = Number(document.getElementById('a_tahun').value || 2026);
+  const tgl = document.getElementById('a_tgl').value;
+  if(!kode || !nama || !desa || !lahan){
+    document.getElementById('adminMsg').innerText = 'Isi dulu Kode Mitra, Nama, Desa, dan Kode Lahan. Yang ada tanda * wajib.';
+    return;
+  }
+  const list = getSemuaMitra();
+  if(list.find(function(m){ return m.kodeMitra === kode; })){
+    document.getElementById('adminMsg').innerText = 'Kode Mitra ' + kode + ' sudah ada. Ganti kode lain.';
+    return;
+  }
+  list.push({ kodeMitra: kode, nama: nama, desa: desa, kodeLahan: lahan, varietas: varietas, tahunMitra: tahun, tanggalTanam: tgl, luasLahan: luas, proyekHa: luas, vendor: kode });
+  simpanTambahan(list);
+  document.getElementById('adminMsg').innerText = 'Berhasil! ' + nama + ' (' + kode + ') sudah tersimpan. Sekarang dia bisa login pakai kode ' + kode + '.';
+  document.getElementById('a_kodeMitra').value=''; document.getElementById('a_nama').value=''; document.getElementById('a_desa').value=''; document.getElementById('a_kodeLahan').value=''; document.getElementById('a_luas').value=''; document.getElementById('a_tgl').value='';
+  tampilDaftarMitra();
+}
+function hapusMitra(kode){
+  if(!confirm('Hapus mitra ' + kode + ' ?')){ return; }
+  let list = getSemuaMitra().filter(function(m){ return m.kodeMitra !== kode; });
+  simpanTambahan(list);
+  tampilDaftarMitra();
+}
+function salinKode(){
+  const list = getSemuaMitra();
+  let teks = 'const DATA_AWAL = [\n';
+  list.forEach(function(m, i){
+    const koma = i < list.length - 1 ? ',' : '';
+    teks += '  { kodeMitra: "' + m.kodeMitra + '", nama: "' + m.nama + '", desa: "' + m.desa + '", kodeLahan: "' + m.kodeLahan + '", varietas: "' + m.varietas + '", tahunMitra: ' + m.tahunMitra + ', tanggalTanam: "' + m.tanggalTanam + '", luasLahan: ' + m.luasLahan + ', proyekHa: ' + m.proyekHa + ', vendor: "' + m.vendor + '" }' + koma + '\n';
+  });
+  teks += '];';
+  if(navigator.clipboard && navigator.clipboard.writeText){
+    navigator.clipboard.writeText(teks).then(function(){ alert('Kode tersalin! Tempel ke GitHub, ganti DATA_AWAL lama.'); });
+  } else {
+    prompt('Salin kode ini:', teks);
+  }
+}
 function gps(){if(navigator.geolocation){navigator.geolocation.getCurrentPosition(function(p){document.getElementById('gps').value=p.coords.latitude+','+p.coords.longitude;});}else{alert('GPS tidak tersedia di perangkat ini.');}}
-function simpanLahan(){const n=document.getElementById('nama').value;const d=document.getElementById('desa').value;const l=document.getElementById('luas').value||'2';document.getElementById('hasilLahan').innerText='Tersimpan: '+n+' - '+l+' ha - '+d+'. Admin akan verifikasi.';alert('Lahan tersimpan. Admin akan verifikasi.');}
+function simpanLahan(){
+  const n = document.getElementById('nama').value;
+  const d = document.getElementById('desa').value;
+  const l = document.getElementById('luas').value;
+  const v = document.getElementById('varietas').value;
+  const t = document.getElementById('tgl').value;
+  const g = document.getElementById('gps').value || '-';
+  const kode = mitraAktif ? mitraAktif.kodeMitra : '-';
+  const pesan = 'PENGAJUAN LAHAN BARU - MITRA UJA\n\nNama: ' + n + '\nKode Mitra: ' + kode + '\nDesa: ' + d + '\nLuas Lahan: ' + l + ' ha\nVarietas: ' + v + '\nTanggal Tanam: ' + t + '\nTitik GPS: ' + g + '\n\nMohon diverifikasi Admin. Terima kasih.';
+  document.getElementById('hasilLahan').innerText = 'Pengajuan dikirim ke WA Admin. Admin akan verifikasi, baru masuk ke data resmi.';
+  window.open('https://wa.me/6281366443691?text=' + encodeURIComponent(pesan), '_blank');
+}
+function ajukanJadwal(){
+  const t = document.getElementById('tglPanen').value || '-';
+  const ton = document.getElementById('tonase').value || '-';
+  const kode = mitraAktif ? mitraAktif.kodeMitra + ' - ' + mitraAktif.nama : '-';
+  const pesan = 'PENGAJUAN JADWAL PANEN - MITRA UJA\n\nMitra: ' + kode + '\nTanggal Panen yang diajukan: ' + t + '\nPerkiraan Tonase: ' + ton + ' ton\n\nMohon konfirmasi kuota dan antrean. Terima kasih.';
+  window.open('https://wa.me/6281366443691?text=' + encodeURIComponent(pesan), '_blank');
+}
+function kirimPengaduan(){
+  const j = document.getElementById('jenisMasalah').value;
+  const c = document.getElementById('ceritaMasalah').value;
+  const kode = mitraAktif ? mitraAktif.kodeMitra + ' - ' + mitraAktif.nama : '-';
+  const pesan = 'PENGADUAN - MITRA UJA\n\nMitra: ' + kode + '\nJenis: ' + j + '\nCerita: ' + c;
+  window.open('https://wa.me/6281366443691?text=' + encodeURIComponent(pesan), '_blank');
+}
 function unduhKontrak(){
   const m = mitraAktif || { kodeMitra:"-", nama:"-", desa:"-", kodeLahan:"-", varietas:"-", tanggalTanam:"-", luasLahan:"-", tahunMitra:"-" };
   const tanggal = new Date().toLocaleDateString('id-ID', { day:'numeric', month:'long', year:'numeric' });
